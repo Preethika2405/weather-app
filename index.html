@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #e0f7fa;
+      padding-top: 50px;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    .weather-info {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌦️ Simple Weather App</h1>
+  
+  <input type="text" id="cityInput" placeholder="Enter city name" />
+  <button onclick="getWeather()">Get Weather</button>
+
+  <div id="weatherResult" class="weather-info">
+    <!-- Weather data will appear here -->
+  </div>
+
+  <script>
+    const apiKey = 'a2e50f99b43743808a095405250408';
+
+    function getWeather() {
+      const city = document.getElementById('cityInput').value || 'London';
+
+      fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`)
+        .then(response => {
+          if (!response.ok) throw new Error("City not found");
+          return response.json();
+        })
+        .then(data => {
+          const weatherCard = `
+            <h2>Weather in ${data.location.name}, ${data.location.country}</h2>
+            <p>Temperature: ${data.current.temp_c}°C</p>
+            <p>Condition: ${data.current.condition.text}</p>
+            <img src="https:${data.current.condition.icon}" alt="Weather Icon" />
+          `;
+          document.getElementById('weatherResult').innerHTML = weatherCard;
+        })
+        .catch(error => {
+          document.getElementById('weatherResult').innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+        });
+    }
+  </script>
+
+</body>
+</html>
